@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Barangay Barbie - Digital Clearance System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="brand-section">
+                    <div class="logo-container">
+                        <div class="barbie-logo">
+                            <span class="logo-b">B</span>
+                            <span class="logo-text">arbie</span>
+                        </div>
+                    </div>
+                    <h1 class="brand-name">Barangay Barbie</h1>
+                    <p class="brand-tagline">Digital Clearance System</p>
+                    <div class="brand-description">
+                        <p>Streamlining barangay clearance applications with secure, efficient, and transparent digital processing.</p>
+                    </div>
+                    <div class="brand-features">
+                        <div class="feature">
+                            <span class="feature-icon">⚡</span>
+                            <div>
+                                <strong>Fast Processing</strong>
+                                <span>24/7 online applications</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🔒</span>
+                            <div>
+                                <strong>Secure & Verified</strong>
+                                <span>QR code authentication</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">📱</span>
+                            <div>
+                                <strong>Real-time Tracking</strong>
+                                <span>Monitor your application</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="decorative-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                    <div class="shape shape-4"></div>
+                </div>
+            </div>
+            <div class="login-right">
+                <div class="login-form-container">
+                    <div class="login-header">
+                        <h2>Welcome Back</h2>
+                        <p class="login-subtitle">Sign in to access your account</p>
+                    </div>
+                    
+                    <div class="role-selector">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="citizen" checked>
+                            <div class="role-card">
+                                <span class="role-icon">👤</span>
+                                <span class="role-name">Citizen</span>
+                                <span class="role-access-level">Basic Access</span>
+                            </div>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="staff">
+                            <div class="role-card">
+                                <span class="role-icon">👨‍💼</span>
+                                <span class="role-name">Staff</span>
+                                <span class="role-access-level">Processing Access</span>
+                            </div>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="admin">
+                            <div class="role-card">
+                                <span class="role-icon">👑</span>
+                                <span class="role-name">Admin</span>
+                                <span class="role-access-level">Full Access</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="username">Username / Email</label>
+                            <input type="text" id="username" placeholder="Enter your username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Sign In</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </form>
+                    <div class="login-footer">
+                        <p>New resident? <a href="#" onclick="showRegistrationModal()">Register here</a></p>
+                    </div>
+
+                    <div class="demo-credentials">
+                        <p><strong>Demo Credentials:</strong></p>
+                        <small>Citizen: citizen / password</small><br>
+                        <small>Staff: staff / password</small><br>
+                        <small>Admin: admin / password</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         CITIZEN PORTAL - Basic Access Only
+         - Can only see OWN applications
+         - Cannot access other users' data
+         - Cannot approve/reject
+         ======================================== -->
+    <div id="citizen-portal" class="portal hidden">
+        <aside class="sidebar citizen-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-mini">BB</div>
+                    <div class="logo-text-wrap">
+                        <span class="logo-title">Brgy. Barbie</span>
+                        <span class="portal-badge citizen-badge">Citizen Portal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="access-level-banner citizen-access">
+                <span class="access-icon">👤</span>
+                <span class="access-text">Basic Access</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showCitizenScreen('citizen-dashboard')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">My Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showCitizenScreen('citizen-new-application')">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">New Application</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showCitizenScreen('citizen-my-applications')">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">My Applications</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showCitizenScreen('citizen-certificates')">
+                    <span class="nav-icon">📜</span>
+                    <span class="nav-text">My Certificates</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showCitizenScreen('citizen-profile')">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">My Profile</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar citizen-avatar">MC</div>
+                    <div class="user-info">
+                        <span class="user-name" id="citizen-name">Maria Clara Santos</span>
+                        <span class="user-role">Resident</span>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Citizen Dashboard -->
+            <div id="citizen-dashboard" class="screen active">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Welcome, <span id="citizen-greeting">Maria</span>! 👋</h1>
+                        <p class="page-subtitle">Track your applications and manage your clearances</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="showCitizenScreen('citizen-new-application')">
+                            <span>+</span> New Application
+                        </button>
+                    </div>
+                </div>
+
+                <div class="citizen-stats">
+                    <div class="stat-card citizen-stat">
+                        <div class="stat-icon bg-pending">⏳</div>
+                        <div class="stat-content">
+                            <h3>Pending</h3>
+                            <p class="stat-number" id="stat-pending">1</p>
+                        </div>
+                    </div>
+                    <div class="stat-card citizen-stat">
+                        <div class="stat-icon bg-processing">🔄</div>
+                        <div class="stat-content">
+                            <h3>Processing</h3>
+                            <p class="stat-number" id="stat-processing">1</p>
+                        </div>
+                    </div>
+                    <div class="stat-card citizen-stat">
+                        <div class="stat-icon bg-approved">✅</div>
+                        <div class="stat-content">
+                            <h3>Approved</h3>
+                            <p class="stat-number" id="stat-approved">3</p>
+                        </div>
+                    </div>
+                    <div class="stat-card citizen-stat">
+                        <div class="stat-icon bg-total">📊</div>
+                        <div class="stat-content">
+                            <h3>Total</h3>
+                            <p class="stat-number" id="stat-total">5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card recent-applications">
+                        <div class="card-header">
+                            <h3>📋 Recent Applications</h3>
+                            <a href="#" onclick="showCitizenScreen('citizen-my-applications')" class="view-all">View All</a>
+                        </div>
+                        <div class="applications-list" id="citizen-recent-apps">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="card application-progress">
+                        <div class="card-header">
+                            <h3>📍 Application Progress</h3>
+                        </div>
+                        <div class="progress-tracker" id="progress-tracker">
+                            <div class="progress-step completed">
+                                <div class="step-dot">✓</div>
+                                <div class="step-info">
+                                    <strong>Application Submitted</strong>
+                                    <span>Dec 15, 2024 - 10:30 AM</span>
+                                </div>
+                            </div>
+                            <div class="progress-step completed">
+                                <div class="step-dot">✓</div>
+                                <div class="step-info">
+                                    <strong>Staff Validation</strong>
+                                    <span>Dec 15, 2024 - 2:15 PM</span>
+                                </div>
+                            </div>
+                            <div class="progress-step current">
+                                <div class="step-dot">3</div>
+                                <div class="step-info">
+                                    <strong>Admin Approval</strong>
+                                    <span>Waiting for approval...</span>
+                                </div>
+                            </div>
+                            <div class="progress-step">
+                                <div class="step-dot">4</div>
+                                <div class="step-info">
+                                    <strong>Certificate Generation</strong>
+                                    <span>Pending</span>
+                                </div>
+                            </div>
+                            <div class="progress-step">
+                                <div class="step-dot">5</div>
+                                <div class="step-info">
+                                    <strong>Ready for Download</strong>
+                                    <span>Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Access Level Information -->
+                <div class="access-info-card citizen-access-info">
+                    <div class="access-info-header">
+                        <span class="access-info-icon">ℹ️</span>
+                        <h4>Your Access Level: Basic (Citizen)</h4>
+                    </div>
+                    <div class="access-info-content">
+                        <div class="access-allowed">
+                            <h5>✅ What You Can Do:</h5>
+                            <ul>
+                                <li>Create and submit new clearance applications</li>
+                                <li>View and update your personal profile</li>
+                                <li>Track your application status in real-time</li>
+                                <li>Download your approved certificates</li>
+                                <li>View your application history</li>
+                            </ul>
+                        </div>
+                        <div class="access-restricted">
+                            <h5>🔒 Restricted From:</h5>
+                            <ul>
+                                <li>Accessing other users' applications</li>
+                                <li>Approving or rejecting applications</li>
+                                <li>Viewing system-wide records</li>
+                                <li>Modifying applications after submission</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Citizen New Application -->
+            <div id="citizen-new-application" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📝 New Clearance Application</h1>
+                        <p class="page-subtitle">Submit your barangay clearance request</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="application-steps">
+                        <div class="app-step active" data-step="1">
+                            <span class="step-num">1</span>
+                            <span>Personal Info</span>
+                        </div>
+                        <div class="app-step" data-step="2">
+                            <span class="step-num">2</span>
+                            <span>Clearance Details</span>
+                        </div>
+                        <div class="app-step" data-step="3">
+                            <span class="step-num">3</span>
+                            <span>Review & Submit</span>
+                        </div>
+                    </div>
+
+                    <form id="citizen-application-form" onsubmit="submitCitizenApplication(event)">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="step-1">
+                            <div class="form-section">
+                                <h3 class="section-title">Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Last Name *</label>
+                                        <input type="text" id="app-lastname" value="Santos" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>First Name *</label>
+                                        <input type="text" id="app-firstname" value="Maria Clara" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Middle Name</label>
+                                        <input type="text" id="app-middlename" value="Reyes">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group full-width">
+                                        <label>Complete Address within Barangay Barbie *</label>
+                                        <input type="text" id="app-address" value="123 Sampaguita St., Purok 3, Barangay Barbie" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Contact Number *</label>
+                                        <input type="tel" id="app-contact" value="09171234567" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address *</label>
+                                        <input type="email" id="app-email" value="maria.santos@email.com" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-secondary" onclick="showCitizenScreen('citizen-dashboard')">Cancel</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next Step →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Clearance Details -->
+                        <div class="form-step hidden" id="step-2">
+                            <div class="form-section">
+                                <h3 class="section-title">Clearance Details</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Purpose of Clearance *</label>
+                                        <select id="app-purpose" required>
+                                            <option value="">Select purpose</option>
+                                            <option value="Employment">Employment / Job Application</option>
+                                            <option value="Business Permit">Business Permit</option>
+                                            <option value="Bank/Loan">Bank / Loan Requirement</option>
+                                            <option value="Scholarship">Scholarship Application</option>
+                                            <option value="Travel">Travel Abroad</option>
+                                            <option value="NBI Clearance">NBI Clearance</option>
+                                            <option value="Police Clearance">Police Clearance</option>
+                                            <option value="Court Requirement">Court Requirement</option>
+                                            <option value="Other">Other (Please specify)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" id="other-purpose-group" style="display: none;">
+                                        <label>Specify Purpose *</label>
+                                        <input type="text" id="app-other-purpose" placeholder="Enter specific purpose">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Type of Clearance *</label>
+                                        <select id="app-type" required>
+                                            <option value="">Select type</option>
+                                            <option value="Regular Clearance">Regular Barangay Clearance</option>
+                                            <option value="Business Clearance">Business Clearance</option>
+                                            <option value="Certificate of Residency">Certificate of Residency</option>
+                                            <option value="Certificate of Indigency">Certificate of Indigency</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep(1)">← Previous</button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next Step →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Review & Submit -->
+                        <div class="form-step hidden" id="step-3">
+                            <div class="form-section">
+                                <h3 class="section-title">Review Your Application</h3>
+                                <div class="review-card">
+                                    <div class="review-section">
+                                        <h4>Personal Information</h4>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <span class="review-label">Full Name:</span>
+                                                <span class="review-value" id="review-name">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="review-label">Address:</span>
+                                                <span class="review-value" id="review-address">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="review-label">Contact:</span>
+                                                <span class="review-value" id="review-contact">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="review-label">Email:</span>
+                                                <span class="review-value" id="review-email">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="review-section">
+                                        <h4>Clearance Details</h4>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <span class="review-label">Purpose:</span>
+                                                <span class="review-value" id="review-purpose">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="review-label">Type:</span>
+                                                <span class="review-value" id="review-type">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="declaration-box">
+                                    <label class="checkbox-label large">
+                                        <input type="checkbox" id="app-declaration" required>
+                                        <span class="checkmark"></span>
+                                        <span class="declaration-text">
+                                            I hereby declare that all information provided above is true and correct to the best of my knowledge. 
+                                            I understand that any false statement may result in the denial of my application and may subject me 
+                                            to legal penalties under Philippine law.
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Previous</button>
+                                <button type="submit" class="btn btn-primary btn-submit">
+                                    <span>📤</span> Submit Application
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Citizen My Applications -->
+            <div id="citizen-my-applications" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📋 My Applications</h1>
+                        <p class="page-subtitle">View and track all your clearance applications</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search applications..." id="search-my-apps">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="pending">Pending</button>
+                    <button class="filter-tab" data-filter="validated">Validated</button>
+                    <button class="filter-tab" data-filter="approved">Approved</button>
+                    <button class="filter-tab" data-filter="rejected">Rejected</button>
+                </div>
+
+                <div class="applications-grid" id="my-applications-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Citizen Profile -->
+            <div id="citizen-profile" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">👤 My Profile</h1>
+                        <p class="page-subtitle">View and update your personal information</p>
+                    </div>
+                </div>
+
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar">MC</div>
+                            <div class="profile-info">
+                                <h2>Maria Clara Santos</h2>
+                                <p>Resident of Barangay Barbie</p>
+                                <span class="resident-id">Resident ID: RES-2024-0847</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <form id="profile-form">
+                            <div class="form-section">
+                                <h3 class="section-title">Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" value="Santos" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" value="Maria Clara" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Middle Name</label>
+                                        <input type="text" value="Reyes" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Date of Birth</label>
+                                        <input type="text" value="March 15, 1995" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Gender</label>
+                                        <input type="text" value="Female" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Civil Status</label>
+                                        <input type="text" value="Single" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h3 class="section-title">Contact Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group full-width">
+                                        <label>Complete Address</label>
+                                        <input type="text" value="123 Sampaguita St., Purok 3, Barangay Barbie, San Jose City, Nueva Ecija">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Contact Number</label>
+                                        <input type="tel" value="09171234567">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" value="maria.santos@email.com">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary">Cancel</button>
+                                <button type="button" class="btn btn-primary" onclick="showToast('Profile updated successfully!', 'success')">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Citizen Certificates -->
+            <div id="citizen-certificates" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📜 My Certificates</h1>
+                        <p class="page-subtitle">Download your approved clearance certificates</p>
+                    </div>
+                </div>
+
+                <div class="certificates-grid" id="my-certificates-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================
+         STAFF PORTAL - Processing Level Access
+         - Can view all pending applications
+         - Can validate and forward to admin
+         - CANNOT approve/reject (final decision)
+         - CANNOT access admin analytics
+         - CANNOT manage users
+         ======================================== -->
+    <div id="staff-portal" class="portal hidden">
+        <aside class="sidebar staff-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-mini staff-logo">BB</div>
+                    <div class="logo-text-wrap">
+                        <span class="logo-title">Brgy. Barbie</span>
+                        <span class="portal-badge staff-badge">Staff Portal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="access-level-banner staff-access">
+                <span class="access-icon">👨‍💼</span>
+                <span class="access-text">Processing Access</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showStaffScreen('staff-dashboard')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showStaffScreen('staff-validation')">
+                    <span class="nav-icon">✅</span>
+                    <span class="nav-text">Validation Queue</span>
+                    <span class="nav-badge" id="validation-count">5</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showStaffScreen('staff-processed')">
+                    <span class="nav-icon">📁</span>
+                    <span class="nav-text">My Processed</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showStaffScreen('staff-search')">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-text">Search Applications</span>
+                </a>
+                <div class="nav-divider"></div>
+                <div class="nav-section-label">Restricted</div>
+                <a href="#" class="nav-item disabled" onclick="showAccessDenied('Approvals')">
+                    <span class="nav-icon">🔒</span>
+                    <span class="nav-text">Approvals</span>
+                </a>
+                <a href="#" class="nav-item disabled" onclick="showAccessDenied('Analytics')">
+                    <span class="nav-icon">🔒</span>
+                    <span class="nav-text">Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar staff-avatar">JD</div>
+                    <div class="user-info">
+                        <span class="user-name">Juan Dela Cruz</span>
+                        <span class="user-role">Processing Staff</span>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Staff Dashboard -->
+            <div id="staff-dashboard" class="screen active">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Staff Dashboard</h1>
+                        <p class="page-subtitle">Process and validate clearance applications</p>
+                    </div>
+                    <div class="header-actions">
+                        <span class="current-date" id="staff-current-date"></span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-pending">📥</div>
+                        <div class="stat-content">
+                            <h3>Pending Validation</h3>
+                            <p class="stat-number">5</p>
+                            <span class="stat-change">Needs action</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-processing">🔄</div>
+                        <div class="stat-content">
+                            <h3>Validated Today</h3>
+                            <p class="stat-number">12</p>
+                            <span class="stat-change positive">+3 from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-forwarded">📤</div>
+                        <div class="stat-content">
+                            <h3>Forwarded to Admin</h3>
+                            <p class="stat-number">8</p>
+                            <span class="stat-change">Awaiting approval</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-total">📊</div>
+                        <div class="stat-content">
+                            <h3>Total This Week</h3>
+                            <p class="stat-number">47</p>
+                            <span class="stat-change positive">On track</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>⏳ Pending Validation Queue</h3>
+                        <button class="btn btn-primary btn-small" onclick="showStaffScreen('staff-validation')">View All</button>
+                    </div>
+                    <div class="validation-preview" id="staff-validation-preview">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Access Level Information for Staff -->
+                <div class="access-info-card staff-access-info">
+                    <div class="access-info-header">
+                        <span class="access-info-icon">ℹ️</span>
+                        <h4>Your Access Level: Processing (Staff)</h4>
+                    </div>
+                    <div class="access-info-content">
+                        <div class="access-allowed">
+                            <h5>✅ What You Can Do:</h5>
+                            <ul>
+                                <li>View all pending applications in the queue</li>
+                                <li>Validate applicant information and documents</li>
+                                <li>Forward validated applications to admin</li>
+                                <li>Add notes or comments to applications</li>
+                                <li>Search and filter applications by status</li>
+                                <li>Generate daily processing reports</li>
+                            </ul>
+                        </div>
+                        <div class="access-restricted">
+                            <h5>🔒 Restricted From:</h5>
+                            <ul>
+                                <li>Final approval of clearance certificates</li>
+                                <li>Deleting application records</li>
+                                <li>Modifying system settings</li>
+                                <li>Accessing administrative analytics</li>
+                                <li>Managing user accounts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Validation Queue -->
+            <div id="staff-validation" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">✅ Validation Queue</h1>
+                        <p class="page-subtitle">Review and validate pending applications</p>
+                    </div>
+                    <div class="header-actions">
+                        <select class="filter-select" id="staff-filter">
+                            <option value="pending">Pending Only</option>
+                            <option value="all">All Applications</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="validation-grid" id="staff-validation-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Staff Processed -->
+            <div id="staff-processed" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📁 Processed Applications</h1>
+                        <p class="page-subtitle">Applications you have validated</p>
+                    </div>
+                </div>
+
+                <div class="records-table-container">
+                    <table class="records-table" id="staff-processed-table">
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Applicant Name</th>
+                                <th>Purpose</th>
+                                <th>Date Validated</th>
+                                <th>Current Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Staff Search -->
+            <div id="staff-search" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">🔍 Search Records</h1>
+                        <p class="page-subtitle">Search and filter application records</p>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-box large">
+                        <input type="text" placeholder="Search by Application ID, Name, or Purpose..." id="staff-search-input">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+
+                <div class="records-table-container">
+                    <table class="records-table" id="staff-search-results">
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Applicant Name</th>
+                                <th>Type</th>
+                                <th>Purpose</th>
+                                <th>Date Filed</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================
+         ADMIN PORTAL - Full Administrative Access
+         - Can approve/reject applications
+         - Access complete database
+         - Manage users
+         - View analytics
+         - Full system control
+         ======================================== -->
+    <div id="admin-portal" class="portal hidden">
+        <aside class="sidebar admin-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-mini admin-logo">BB</div>
+                    <div class="logo-text-wrap">
+                        <span class="logo-title">Brgy. Barbie</span>
+                        <span class="portal-badge admin-badge">Admin Portal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="access-level-banner admin-access">
+                <span class="access-icon">👑</span>
+                <span class="access-text">Full Access</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Overview</div>
+                <a href="#" class="nav-item active" onclick="showAdminScreen('admin-dashboard')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Analytics Dashboard</span>
+                </a>
+                
+                <div class="nav-section-label">Processing</div>
+                <a href="#" class="nav-item" onclick="showAdminScreen('admin-approvals')">
+                    <span class="nav-icon">✅</span>
+                    <span class="nav-text">Pending Approvals</span>
+                    <span class="nav-badge" id="approval-count">3</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminScreen('admin-records')">
+                    <span class="nav-icon">📁</span>
+                    <span class="nav-text">All Records</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminScreen('admin-certificate')">
+                    <span class="nav-icon">📜</span>
+                    <span class="nav-text">Generate Certificate</span>
+                </a>
+                
+                <div class="nav-section-label">Verification</div>
+                <a href="#" class="nav-item" onclick="showAdminScreen('admin-verify')">
+                    <span class="nav-icon">📱</span>
+                    <span class="nav-text">QR Verification</span>
+                </a>
+                
+                <div class="nav-section-label">Administration</div>
+                <a href="#" class="nav-item" onclick="showAdminScreen('admin-users')">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">User Management</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminScreen('admin-reports')">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Reports & Export</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminScreen('admin-settings')">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">System Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar admin-avatar">RD</div>
+                    <div class="user-info">
+                        <span class="user-name">Rosario Dela Cruz</span>
+                        <span class="user-role">Punong Barangay</span>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Admin Dashboard -->
+            <div id="admin-dashboard" class="screen active">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Admin Dashboard</h1>
+                        <p class="page-subtitle">System overview and management</p>
+                    </div>
+                    <div class="header-actions">
+                        <span class="current-date" id="admin-current-date"></span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-pending">⏳</div>
+                        <div class="stat-content">
+                            <h3>Awaiting Approval</h3>
+                            <p class="stat-number">3</p>
+                            <span class="stat-change">Validated by staff</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-approved">✅</div>
+                        <div class="stat-content">
+                            <h3>Approved Today</h3>
+                            <p class="stat-number">15</p>
+                            <span class="stat-change positive">+5 from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-total">📊</div>
+                        <div class="stat-content">
+                            <h3>Total Applications</h3>
+                            <p class="stat-number">1,456</p>
+                            <span class="stat-change">All time</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-users">👥</div>
+                        <div class="stat-content">
+                            <h3>Registered Users</h3>
+                            <p class="stat-number">2,847</p>
+                            <span class="stat-change positive">+12 this week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>📈 Weekly Statistics</h3>
+                        </div>
+                        <div class="chart-placeholder">
+                            <div class="chart-bars">
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 60%"></div>
+                                    <span>Mon</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 80%"></div>
+                                    <span>Tue</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 45%"></div>
+                                    <span>Wed</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 90%"></div>
+                                    <span>Thu</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 70%"></div>
+                                    <span>Fri</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 30%"></div>
+                                    <span>Sat</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 20%"></div>
+                                    <span>Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>🔔 Recent Activity</h3>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon approved">✓</div>
+                                <div class="activity-content">
+                                    <p>Clearance approved for <strong>Pedro Garcia</strong></p>
+                                    <span class="activity-time">5 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon pending">→</div>
+                                <div class="activity-content">
+                                    <p>Staff validated <strong>Ana Reyes</strong>'s application</p>
+                                    <span class="activity-time">15 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon new">+</div>
+                                <div class="activity-content">
+                                    <p>New application from <strong>Jose Cruz</strong></p>
+                                    <span class="activity-time">30 minutes ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Access Level Information for Admin -->
+                <div class="access-info-card admin-access-info">
+                    <div class="access-info-header">
+                        <span class="access-info-icon">👑</span>
+                        <h4>Your Access Level: Full Administrative (Admin)</h4>
+                    </div>
+                    <div class="access-info-content">
+                        <div class="access-allowed">
+                            <h5>✅ Full System Access:</h5>
+                            <ul>
+                                <li>Review and approve/reject validated applications</li>
+                                <li>Access complete application database and records</li>
+                                <li>Generate and download clearance certificates</li>
+                                <li>View system-wide analytics and reports</li>
+                                <li>Manage user accounts (staff and citizens)</li>
+                                <li>Configure system settings and templates</li>
+                                <li>Override or modify any application status</li>
+                                <li>Export data for audit and compliance</li>
+                            </ul>
+                        </div>
+                        <div class="access-restricted" style="background: linear-gradient(135deg, var(--approved-light) 0%, #e8f5e9 100%); padding: 16px; border-radius: 10px;">
+                            <h5 style="color: var(--approved);">🔓 No Restrictions:</h5>
+                            <p style="color: var(--gray-600); font-size: 0.9rem; margin: 0;">
+                                As an Administrator, you have unrestricted access to all system features and data.
+                                Use this access responsibly and in accordance with data privacy regulations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Approvals -->
+            <div id="admin-approvals" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">✅ Pending Approvals</h1>
+                        <p class="page-subtitle">Review validated applications and approve/reject</p>
+                    </div>
+                </div>
+
+                <div class="approval-grid" id="admin-approval-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Admin Records -->
+            <div id="admin-records" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📁 All Records</h1>
+                        <p class="page-subtitle">Complete application database</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="exportRecords()">
+                            <span>📥</span> Export to CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="records-filters">
+                    <div class="filter-group">
+                        <label>Status:</label>
+                        <select id="filter-status">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="validated">Validated</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Type:</label>
+                        <select id="filter-type">
+                            <option value="all">All Types</option>
+                            <option value="Regular Clearance">Regular Clearance</option>
+                            <option value="Business Clearance">Business Clearance</option>
+                            <option value="Certificate of Residency">Certificate of Residency</option>
+                            <option value="Certificate of Indigency">Certificate of Indigency</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date:</label>
+                        <input type="date" id="filter-date-from"> 
+                        <span>to</span> 
+                        <input type="date" id="filter-date-to">
+                    </div>
+                </div>
+
+                <div class="records-table-container">
+                    <table class="records-table" id="admin-records-table">
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Applicant Name</th>
+                                <th>Type</th>
+                                <th>Purpose</th>
+                                <th>Date Filed</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-records-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" disabled>← Previous</button>
+                    <span class="page-info">Page 1 of 24</span>
+                    <button class="page-btn">Next →</button>
+                </div>
+            </div>
+
+            <!-- Admin Certificate -->
+            <div id="admin-certificate" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📜 Certificate Preview</h1>
+                        <p class="page-subtitle">View and print official clearance certificates</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="window.print()">
+                            <span>🖨️</span> Print
+                        </button>
+                        <button class="btn btn-primary">
+                            <span>📥</span> Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="certificate-preview">
+                    <div class="certificate" id="certificate-document">
+                        <div class="certificate-border">
+                            <div class="certificate-header">
+                                <div class="cert-logo left">
+                                    <div class="logo-placeholder">🏛️</div>
+                                </div>
+                                <div class="cert-title">
+                                    <p class="republic">Republic of the Philippines</p>
+                                    <p class="province">Province of Nueva Ecija</p>
+                                    <p class="municipality">Municipality of San Jose City</p>
+                                    <h2 class="barangay-name">BARANGAY BARBIE</h2>
+                                    <p class="office">Office of the Punong Barangay</p>
+                                </div>
+                                <div class="cert-logo right">
+                                    <div class="logo-placeholder">⭐</div>
+                                </div>
+                            </div>
+
+                            <h1 class="certificate-title">BARANGAY CLEARANCE</h1>
+
+                            <div class="certificate-body">
+                                <p class="greeting">TO WHOM IT MAY CONCERN:</p>
+                                
+                                <p class="cert-text">
+                                    This is to certify that <strong class="highlight" id="cert-name">MARIA CLARA SANTOS Y REYES</strong>, 
+                                    of legal age, <strong>Filipino</strong> citizen, <strong>Single</strong>, and a bonafide resident of 
+                                    <strong id="cert-address">123 Sampaguita St., Purok 3, Barangay Barbie, San Jose City, Nueva Ecija</strong>.
+                                </p>
+
+                                <p class="cert-text">
+                                    Based on the records available in this office, the above-named person has <strong>NO DEROGATORY 
+                                    RECORD</strong> filed against him/her and is known to be of good moral character and a 
+                                    law-abiding citizen of the community.
+                                </p>
+
+                                <p class="cert-text">
+                                    This certification is being issued upon the request of the above-named person for 
+                                    <strong class="purpose" id="cert-purpose">EMPLOYMENT</strong> purposes and for whatever legal purpose it may serve.
+                                </p>
+
+                                <p class="cert-text">
+                                    Issued this <strong id="cert-date">16th day of December, 2024</strong> at Barangay Barbie, 
+                                    San Jose City, Nueva Ecija, Philippines.
+                                </p>
+                            </div>
+
+                            <div class="certificate-footer">
+                                <div class="signature-section">
+                                    <div class="signature-block">
+                                        <div class="signature-line"></div>
+                                        <p class="signee-name">HON. ROSARIO B. DELA CRUZ</p>
+                                        <p class="signee-title">Punong Barangay</p>
+                                    </div>
+                                </div>
+
+                                <div class="cert-details">
+                                    <div class="detail-row">
+                                        <span>Control No.:</span>
+                                        <strong id="cert-control">BCL-2024-0156</strong>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>OR No.:</span>
+                                        <strong>2024-12-0089</strong>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Date Issued:</span>
+                                        <strong>December 16, 2024</strong>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Valid Until:</span>
+                                        <strong>June 16, 2025</strong>
+                                    </div>
+                                </div>
+
+                                <div class="qr-section">
+                                    <div id="cert-qr-code"></div>
+                                    <p class="qr-text">Scan to verify authenticity</p>
+                                </div>
+
+                                <div class="thumbmark-section">
+                                    <div class="thumbmark-box">
+                                        <p>Right Thumbmark</p>
+                                    </div>
+                                    <div class="photo-box">
+                                        <p>2x2 Photo</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="not-valid">NOT VALID WITHOUT OFFICIAL DRY SEAL AND SIGNATURE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin QR Verify -->
+            <div id="admin-verify" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📱 QR Code Verification</h1>
+                        <p class="page-subtitle">Verify authenticity of barangay clearance certificates</p>
+                    </div>
+                </div>
+
+                <div class="qr-container">
+                    <div class="qr-section-card">
+                        <h3>🔍 Verify Certificate</h3>
+                        <p>Enter the control number or scan QR code to verify</p>
+                        <div class="qr-form">
+                            <div class="form-group">
+                                <label>Control Number</label>
+                                <input type="text" id="verify-control-input" placeholder="e.g., BCL-2024-0156">
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="verifyCertificate()">Verify Certificate</button>
+                        </div>
+                        <div class="verification-result" id="verification-result">
+                            <!-- Results appear here -->
+                        </div>
+                    </div>
+
+                    <div class="qr-section-card">
+                        <h3>📷 Camera Scanner</h3>
+                        <p>Use camera to scan QR code</p>
+                        <div class="scanner-placeholder">
+                            <div class="scanner-frame">
+                                <span class="scanner-icon">📷</span>
+                                <p>Click to enable camera</p>
+                                <button class="btn btn-outline">Enable Camera</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qr-section-card">
+                        <h3>📋 Recent Verifications</h3>
+                        <div class="recent-scans">
+                            <div class="scan-item">
+                                <span class="scan-status valid">✓</span>
+                                <div class="scan-info">
+                                    <strong>BCL-2024-0156</strong>
+                                    <span>Maria Santos - Valid until Jun 2025</span>
+                                </div>
+                                <span class="scan-time">2 min ago</span>
+                            </div>
+                            <div class="scan-item">
+                                <span class="scan-status valid">✓</span>
+                                <div class="scan-info">
+                                    <strong>BCL-2024-0155</strong>
+                                    <span>Juan Dela Cruz - Valid until Jun 2025</span>
+                                </div>
+                                <span class="scan-time">15 min ago</span>
+                            </div>
+                            <div class="scan-item">
+                                <span class="scan-status invalid">✗</span>
+                                <div class="scan-info">
+                                    <strong>BCL-2023-0892</strong>
+                                    <span>Expired certificate</span>
+                                </div>
+                                <span class="scan-time">1 hour ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin User Management -->
+            <div id="admin-users" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">👥 User Management</h1>
+                        <p class="page-subtitle">Manage citizen and staff accounts</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="showAddUserModal()">
+                            <span>+</span> Add User
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All Users</button>
+                    <button class="filter-tab" data-filter="citizen">Citizens</button>
+                    <button class="filter-tab" data-filter="staff">Staff</button>
+                </div>
+
+                <div class="records-table-container">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>USR-0001</strong></td>
+                                <td>Maria Clara Santos</td>
+                                <td>maria.santos@email.com</td>
+                                <td><span class="role-tag citizen">Citizen</span></td>
+                                <td><span class="status-badge approved">Active</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Edit">✏️</button>
+                                    <button class="btn-icon" title="Disable">🔒</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>USR-0002</strong></td>
+                                <td>Juan Dela Cruz</td>
+                                <td>juan.delacruz@brgybarbie.gov.ph</td>
+                                <td><span class="role-tag staff">Staff</span></td>
+                                <td><span class="status-badge approved">Active</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Edit">✏️</button>
+                                    <button class="btn-icon" title="Disable">🔒</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>USR-0003</strong></td>
+                                <td>Pedro Garcia</td>
+                                <td>pedro.garcia@email.com</td>
+                                <td><span class="role-tag citizen">Citizen</span></td>
+                                <td><span class="status-badge approved">Active</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Edit">✏️</button>
+                                    <button class="btn-icon" title="Disable">🔒</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Reports -->
+            <div id="admin-reports" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">📈 Reports & Analytics</h1>
+                        <p class="page-subtitle">Generate and view system reports</p>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card" onclick="generateReport('daily')">
+                        <div class="report-icon">📅</div>
+                        <h3>Daily Report</h3>
+                        <p>Applications processed today</p>
+                        <span class="report-action">Generate →</span>
+                    </div>
+                    <div class="report-card" onclick="generateReport('weekly')">
+                        <div class="report-icon">📆</div>
+                        <h3>Weekly Report</h3>
+                        <p>Weekly summary and trends</p>
+                        <span class="report-action">Generate →</span>
+                    </div>
+                    <div class="report-card" onclick="generateReport('monthly')">
+                        <div class="report-icon">🗓️</div>
+                        <h3>Monthly Report</h3>
+                        <p>Monthly statistics and analysis</p>
+                        <span class="report-action">Generate →</span>
+                    </div>
+                    <div class="report-card" onclick="generateReport('audit')">
+                        <div class="report-icon">📋</div>
+                        <h3>Audit Trail</h3>
+                        <p>System activity log</p>
+                        <span class="report-action">Generate →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Settings -->
+            <div id="admin-settings" class="screen hidden">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">⚙️ System Settings</h1>
+                        <p class="page-subtitle">Configure system parameters and templates</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>🏛️ Barangay Information</h3>
+                        <div class="form-group">
+                            <label>Barangay Name</label>
+                            <input type="text" value="Barangay Barbie">
+                        </div>
+                        <div class="form-group">
+                            <label>Municipality</label>
+                            <input type="text" value="San Jose City">
+                        </div>
+                        <div class="form-group">
+                            <label>Province</label>
+                            <input type="text" value="Nueva Ecija">
+                        </div>
+                        <div class="form-group">
+                            <label>Punong Barangay</label>
+                            <input type="text" value="Hon. Rosario B. Dela Cruz">
+                        </div>
+                        <button class="btn btn-primary btn-small">Save Changes</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>💰 Fee Configuration</h3>
+                        <div class="form-group">
+                            <label>Regular Clearance Fee</label>
+                            <input type="number" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label>Business Clearance Fee</label>
+                            <input type="number" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Certificate of Indigency</label>
+                            <input type="number" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Certificate of Residency</label>
+                            <input type="number" value="50">
+                        </div>
+                        <button class="btn btn-primary btn-small">Save Changes</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>📧 Notification Templates</h3>
+                        <div class="form-group">
+                            <label>Application Submitted Email</label>
+                            <textarea rows="3">Your application {APP_ID} has been submitted successfully.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Application Approved Email</label>
+                            <textarea rows="3">Your clearance {APP_ID} has been approved. You may now download your certificate.</textarea>
+                        </div>
+                        <button class="btn btn-primary btn-small">Save Templates</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>🔐 Security Settings</h3>
+                        <div class="form-group">
+                            <label>Session Timeout (minutes)</label>
+                            <input type="number" value="30">
+                        </div>
+                        <div class="form-group">
+                            <label>Certificate Validity (months)</label>
+                            <input type="number" value="6">
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span>Enable Email Notifications</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span>Enable SMS Notifications</span>
+                            </label>
+                        </div>
+                        <button class="btn btn-primary btn-small">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message">Action completed successfully!</span>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content -->
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
